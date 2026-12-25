@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Vishal Sahu | Civil Engineer &amp; BIM Specialist</title>
+  <meta name="description" content="Resume profile of Vishal Sahu: BIM Intern at Unique Civil (Pune), former Steel Detailer (Tekla) at Structures Online (Noida Sector 62), B.Tech and Diploma in Civil Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/site.css" />
+  <style>
+    .about-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px 64px;
+      align-items: stretch;
+    }
+    .about-portrait {
+      aspect-ratio: 3 / 4;
+      border: 1px solid var(--hair-light);
+      overflow: hidden;
+      background: var(--bg-card-light);
+    }
+    .about-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .skills-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 36px;
+    }
+    @media (max-width: 900px) {
+      .about-split,
+      .skills-summary-grid {
+        grid-template-columns: 1fr;
+      }
+      #experience-list article {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body class="theme-light" id="top">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-kicker">Civil Engineer · Dwarka, Delhi, India</p>
+        <h1 class="page-title">Vishal Sahu</h1>
+        <p class="page-lead">
+          Civil Engineer with experience in structural steel detailing and BIM. Currently working as a BIM Intern using Autodesk Revit (Architecture and Structure), AutoCAD, and ReCap. Skilled in Tekla Structures shop drawings, BIM coordination, and accurate technical documentation.
+        </p>
+        <div style="margin-top:28px; display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+          <a href="/assets/aistudio/Vishal_Sahu_Resume_8743750e.pdf" target="_blank" rel="noopener" class="btn-primary-dark">Download Resume (PDF)</a>
+          <a href="mailto:vishal.sahu0411@gmail.com" class="mono" style="font-size:13.5px; color:var(--ink-dark); text-decoration:underline;">vishal.sahu0411@gmail.com</a>
+          <a href="tel:+918384060644" class="mono" style="font-size:13.5px; color:var(--ink-dark-muted); text-decoration:none;">+91 8384060644</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band light" aria-label="Experience and background">
+      <div class="container">
+        <div class="about-split">
+          <div>
+            <h2 style="margin:0 0 24px; font-family:var(--font-display); font-size:28px; font-weight:500;">Professional Experience</h2>
+            <div id="experience-list" style="border-bottom:1px solid var(--hair-light);"></div>
+
+            <div style="margin-top:44px;">
+              <h2 style="margin:0 0 18px; font-family:var(--font-display); font-size:24px; font-weight:500;">Education</h2>
+              <div class="spec-table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Period</th>
+                      <th scope="col">Degree</th>
+                      <th scope="col">Institution</th>
+                    </tr>
+                  </thead>
+                  <tbody id="education-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <figure style="margin:0;">
+            <div class="about-portrait">
+              <img src="./src/assets/images/bim_highrise_concrete_core_1798182943614.jpg" alt="Structural concrete core and diagonal steel bracing" referrerpolicy="no-referrer" />
+            </div>
+            <figcaption class="mono" style="margin-top:10px; font-size:12px; color:var(--ink-dark-muted);">
+              Key attributes: Analytical problem-solving · Cross-functional collaboration · Continuous BIM learning
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band dark" aria-labelledby="skills-heading">
+      <div class="container">
+        <p class="page-kicker">Technical Skills Summary</p>
+        <h2 id="skills-heading" style="margin:0 0 32px; font-family:var(--font-display); font-size:28px; font-weight:400;">Software, specializations &amp; competencies</h2>
+        <div class="skills-summary-grid" id="skills-summary-grid"></div>
+        <div style="margin-top:40px; display:flex; flex-wrap:wrap; gap:16px;">
+          <a href="./inquiries.html" class="btn-primary">Contact Vishal</a>
+          <a href="/assets/aistudio/Vishal_Sahu_Resume_8743750e.pdf" target="_blank" rel="noopener" class="btn-link">Open Resume PDF &#8594;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="./src/pages/about.ts"></script>
+</body>
+</html>

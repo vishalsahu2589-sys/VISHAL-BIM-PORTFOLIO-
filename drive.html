@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Drive Vault — Vishal Sahu | BIM &amp; Steel Detailing</title>
+  <meta name="description" content="Connect your Google Drive to browse, search, upload, organize, and download BIM models, shop drawings, PDF sets, and project documentation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/site.css" />
+</head>
+<body id="top">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-kicker">Google Drive Workspace · Project Files</p>
+        <h1 class="page-title">BIM &amp; drawing vault</h1>
+        <p class="page-lead">
+          Connect your Google Drive to browse, search, upload, organize, and manage Revit models, Tekla shop drawings, AutoCAD files, PDF sets, and project folders directly from this workspace.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-band dark" aria-label="Google Drive workspace">
+      <div class="container">
+        <!-- Auth Checking State -->
+        <div id="drive-checking" class="drive-state-card" aria-live="polite">
+          <div class="drive-spinner" aria-hidden="true"></div>
+          <p class="mono" style="margin:0; font-size:13px; color:var(--ink-light-muted);">Checking Google Drive session…</p>
+        </div>
+
+        <!-- Signed-Out Connect Screen -->
+        <div id="drive-signed-out" class="drive-connect-card" hidden>
+          <p class="page-kicker" style="margin-bottom:12px;">Private Google Drive Access</p>
+          <h2 class="drive-connect-title">Sign in to access your project files</h2>
+          <p class="drive-connect-copy">
+            With your permission, this page connects directly to <strong>Google Drive</strong> so you can view folders, search CAD/BIM/PDF drawings, upload new files, create project folders, rename items, or remove files you no longer need. Your access stays strictly in browser memory for this session.
+          </p>
+          <ul class="drive-capability-list">
+            <li>Browse folders and search files across Google Drive</li>
+            <li>Filter quickly by PDF drawings, Revit/AutoCAD/Tekla/IFC, images, and Docs</li>
+            <li>Upload drawings, create folders, rename or delete files with confirmation</li>
+          </ul>
+
+          <div class="drive-connect-actions">
+            <button type="button" class="gsi-material-button" id="drive-signin-btn">
+              <div class="gsi-material-button-state"></div>
+              <div class="gsi-material-button-content-wrapper">
+                <div class="gsi-material-button-icon">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block;" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                    <path fill="none" d="M0 0h48v48H0z"></path>
+                  </svg>
+                </div>
+                <span class="gsi-material-button-contents">Sign in with Google</span>
+              </div>
+            </button>
+          </div>
+          <p class="drive-notice" id="drive-auth-notice" role="alert" hidden></p>
+        </div>
+
+        <!-- Authenticated Drive Workspace -->
+        <div id="drive-workspace" hidden>
+          <div class="drive-account-bar">
+            <div class="drive-account-info">
+              <div class="drive-avatar" id="drive-user-avatar" aria-hidden="true">VS</div>
+              <div>
+                <p class="drive-user-name" id="drive-user-name">Connected Account</p>
+                <p class="drive-user-email" id="drive-user-email"></p>
+              </div>
+            </div>
+            <div class="drive-account-actions">
+              <button type="button" class="drive-action-btn" id="drive-new-folder-btn">+ New Folder</button>
+              <label class="drive-action-btn is-primary" for="drive-upload-input" id="drive-upload-label">
+                Upload File
+                <input type="file" id="drive-upload-input" class="sr-only" />
+              </label>
+              <button type="button" class="drive-action-btn" id="drive-refresh-btn">Refresh</button>
+              <button type="button" class="drive-action-btn" id="drive-signout-btn">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="drive-controls">
+            <form class="drive-search-form" id="drive-search-form" role="search">
+              <label for="drive-search-input" class="sr-only">Search Google Drive files</label>
+              <input
+                type="search"
+                id="drive-search-input"
+                class="drive-search-input"
+                placeholder="Search drawings, folders, PDFs, .rvt, .dwg…"
+                autocomplete="off"
+              />
+              <button type="submit" class="drive-action-btn">Search</button>
+              <button type="button" class="drive-action-btn" id="drive-clear-search-btn" hidden>Clear</button>
+            </form>
+
+            <div class="filter-bar drive-filter-bar" id="drive-filter-bar" role="group" aria-label="Filter Drive files by type">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-filter="folders" aria-pressed="false">Folders</button>
+              <button type="button" class="filter-btn" data-filter="pdf" aria-pressed="false">PDF</button>
+              <button type="button" class="filter-btn" data-filter="cad" aria-pressed="false">CAD / BIM</button>
+              <button type="button" class="filter-btn" data-filter="images" aria-pressed="false">Images</button>
+              <button type="button" class="filter-btn" data-filter="docs" aria-pressed="false">Docs / Sheets</button>
+            </div>
+          </div>
+
+          <nav class="drive-breadcrumbs" id="drive-breadcrumbs" aria-label="Folder navigation"></nav>
+
+          <p class="drive-status-bar" id="drive-status-bar" role="status" aria-live="polite" hidden></p>
+
+          <div id="drive-error-box" class="drive-error-box" role="alert" hidden>
+            <p id="drive-error-msg" style="margin:0;"></p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="drive-action-btn" id="drive-retry-btn">Retry</button>
+              <button type="button" class="drive-action-btn is-primary" id="drive-reauth-btn" hidden>Sign in again</button>
+            </div>
+          </div>
+
+          <!-- File Table / List -->
+          <div class="drive-table-wrap">
+            <table class="drive-table" aria-label="Google Drive files">
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Modified</th>
+                  <th scope="col" class="drive-actions-col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="drive-files-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="drive-empty-state" class="drive-empty-state" hidden>
+            <p class="drive-empty-title">No files found</p>
+            <p class="drive-empty-copy" id="drive-empty-copy">This folder has no matching files yet. Upload a drawing or create a folder to get started.</p>
+          </div>
+
+          <div class="drive-load-more-wrap" id="drive-load-more-wrap" hidden>
+            <button type="button" class="drive-action-btn" id="drive-load-more-btn">Load more files</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Confirmation / Input Modal -->
+  <div class="drive-modal-backdrop" id="drive-modal-backdrop" hidden>
+    <div class="drive-modal" role="dialog" aria-modal="true" aria-labelledby="drive-modal-title">
+      <h2 class="drive-modal-title" id="drive-modal-title">Confirm Action</h2>
+      <p class="drive-modal-body" id="drive-modal-body"></p>
+      <div id="drive-modal-input-wrap" hidden>
+        <label for="drive-modal-input" class="sr-only" id="drive-modal-input-label">Name</label>
+        <input type="text" id="drive-modal-input" class="drive-search-input" style="width:100%;" />
+      </div>
+      <p class="drive-notice" id="drive-modal-error" role="alert" hidden></p>
+      <div class="drive-modal-actions">
+        <button type="button" class="drive-action-btn" id="drive-modal-cancel-btn">Cancel</button>
+        <button type="button" class="drive-action-btn is-primary" id="drive-modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="./src/pages/drive.ts"></script>
+</body>
+</html>

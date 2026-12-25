@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work &amp; Workflows — Vishal Sahu | BIM &amp; Steel Detailing</title>
+  <meta name="description" content="Representative BIM and structural steel detailing workflows delivered by Vishal Sahu using Tekla Structures, Autodesk Revit, AutoCAD, and ReCap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/site.css" />
+</head>
+<body id="top">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-kicker">Experience &amp; Representative Work · 2024–2026</p>
+        <h1 class="page-title">BIM &amp; steel detailing portfolio</h1>
+        <p class="page-lead">
+          Key BIM and structural steel detailing projects—including Warren Ranch High School, a 2-Storey Residential Villa, G+5 Residential Apartment, and Industrial Steel Warehouse &amp; Canopies—alongside Unique Civil (Pune) and Structures Online (Noida Sector 62) experience.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-band dark" aria-label="Project workflow archive">
+      <div class="container">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px;">
+          <div class="filter-bar" id="work-filter-bar" role="group" aria-label="Filter workflows by discipline" style="margin-bottom:0; border-bottom:0; padding-bottom:0;"></div>
+          <p class="mono" id="work-count" style="margin:0; font-size:12.5px; color:var(--ink-light-muted);" aria-live="polite"></p>
+        </div>
+        <div style="height:1px; background:var(--hair-dark); margin-bottom:36px;" aria-hidden="true"></div>
+
+        <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="./src/pages/work.ts"></script>
+</body>
+</html>

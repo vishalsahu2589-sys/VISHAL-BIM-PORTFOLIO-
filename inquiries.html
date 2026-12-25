@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Vishal Sahu | BIM &amp; Steel Detailing</title>
+  <meta name="description" content="Get in touch with Vishal Sahu (Dwarka, Delhi) for BIM Engineer, Revit Modeler, Scan to BIM, or Tekla Structural Steel Detailer opportunities and project work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/site.css" />
+</head>
+<body class="theme-light" id="top">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-kicker">Contact &amp; Opportunities</p>
+        <h1 class="page-title">Get in touch with Vishal</h1>
+        <p class="page-lead">
+          Open to BIM Engineer, Revit Modeler (Architecture / Structure), Scan to BIM, and Tekla Structures Steel Detailer roles or project collaborations.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-band light" aria-label="Contact form">
+      <div class="container" style="display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,0.75fr); gap:48px 64px; align-items:start;" id="inquiry-layout">
+        <div>
+          <form id="inquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="field-name">Full Name *</label>
+                <input class="form-control" id="field-name" name="name" type="text" autocomplete="name" required />
+                <p class="form-error" id="err-name" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="field-email">Email Address *</label>
+                <input class="form-control" id="field-email" name="email" type="email" autocomplete="email" required />
+                <p class="form-error" id="err-email" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="field-company">Company / Organization</label>
+                <input class="form-control" id="field-company" name="company" type="text" autocomplete="organization" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="field-area">Project Scale / Location</label>
+                <input class="form-control" id="field-area" name="area" type="text" placeholder="e.g., Commercial Building · Delhi / Remote" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="field-typology">Service / Opportunity *</label>
+                <select class="form-control" id="field-typology" name="typology" required>
+                  <option value="">Select type</option>
+                  <option value="Steel Detailing (Tekla)">Steel Detailing (Tekla)</option>
+                  <option value="Scan to BIM (ReCap → Revit)">Scan to BIM (ReCap → Revit)</option>
+                  <option value="Revit Architecture / Structure">Revit Architecture / Structure</option>
+                  <option value="CAD to BIM / PDF to BIM">CAD to BIM / PDF to BIM</option>
+                  <option value="BIM Coordination">BIM Coordination</option>
+                  <option value="Full-Time / Internship Role">Full-Time / Internship Role</option>
+                </select>
+                <p class="form-error" id="err-typology" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="field-lodTarget">Primary Workflow *</label>
+                <select class="form-control" id="field-lodTarget" name="lodTarget" required>
+                  <option value="">Select workflow</option>
+                  <option value="Tekla Shop Drawings &amp; Erection Plans">Tekla Shop Drawings &amp; Erection Plans</option>
+                  <option value="Autodesk ReCap → Revit">Autodesk ReCap → Revit</option>
+                  <option value="2D AutoCAD → 3D Revit">2D AutoCAD → 3D Revit</option>
+                  <option value="PDF → 3D Revit">PDF → 3D Revit</option>
+                  <option value="Multi-Discipline Coordination">Multi-Discipline Coordination</option>
+                </select>
+                <p class="form-error" id="err-lodTarget" role="alert"></p>
+              </div>
+
+              <div class="form-field full">
+                <label class="form-label" for="field-timeline">Timeline / Joining Availability</label>
+                <input class="form-control" id="field-timeline" name="timeline" type="text" placeholder="e.g., Immediate discussion or project schedule" />
+              </div>
+
+              <div class="form-field full">
+                <label class="form-label" for="field-brief">Message / Project Summary *</label>
+                <textarea class="form-control" id="field-brief" name="brief" placeholder="Share role details, required software, drawing formats, or project scope." required></textarea>
+                <p class="form-error" id="err-brief" role="alert"></p>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn-primary-dark" id="inquiry-submit-btn">Send Message</button>
+            </div>
+          </form>
+
+          <div id="inquiry-confirmation" hidden tabindex="-1" style="padding:32px; background:var(--bg-paper); border:1px solid var(--hair-light);">
+            <div id="inquiry-confirm-summary"></div>
+            <button type="button" class="btn-primary-dark" id="inquiry-reset-btn" style="margin-top:24px;">Send Another Message</button>
+          </div>
+        </div>
+
+        <aside style="border-top:1px solid var(--hair-light); padding-top:24px;">
+          <h2 style="margin:0 0 12px; font-size:14px; font-weight:600; color:var(--ink-dark);">Direct Contact</h2>
+          <p class="mono" style="margin:0 0 20px; font-size:13px; line-height:1.9; color:var(--ink-dark-muted);">
+            <a href="mailto:vishal.sahu0411@gmail.com" style="color:var(--ink-dark);">vishal.sahu0411@gmail.com</a><br />
+            <a href="tel:+918384060644" style="color:var(--ink-dark);">+91 8384060644</a><br />
+            Dwarka, Delhi, India
+          </p>
+
+          <h2 style="margin:28px 0 12px; font-size:14px; font-weight:600; color:var(--ink-dark);">Resume Document</h2>
+          <a href="/assets/aistudio/Vishal_Sahu_Resume_8743750e.pdf" target="_blank" rel="noopener" class="mono" style="font-size:13px; color:var(--accent-light); text-decoration:underline;">
+            Download Vishal_Sahu_Resume.pdf &#8594;
+          </a>
+
+          <h2 style="margin:28px 0 12px; font-size:14px; font-weight:600; color:var(--ink-dark);">Software Formats</h2>
+          <p class="mono" style="margin:0; font-size:12.5px; line-height:1.8; color:var(--ink-dark-muted);">
+            Revit (.rvt) · AutoCAD (.dwg)<br />
+            Tekla Structures · ReCap (.rcp/.rcs)<br />
+            PDF Drawing Sets · Erection Plans
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <style>
+    @media (max-width: 900px) {
+      #inquiry-layout {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+  <script type="module" src="./src/pages/inquiries.ts"></script>
+</body>
+</html>

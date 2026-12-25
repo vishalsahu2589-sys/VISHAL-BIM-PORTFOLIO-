@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIM Workflow — Vishal Sahu | Civil &amp; Steel Detailing</title>
+  <meta name="description" content="BIM modeling, Scan to BIM, CAD/PDF conversion, and Tekla Structures steel detailing workflow practiced by Vishal Sahu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/site.css" />
+  <style>
+    @media (max-width: 820px) {
+      .practice-phase-grid article {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 32px;
+    }
+    @media (max-width: 960px) {
+      .software-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .software-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="theme-light" id="top">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-kicker">Workflow &amp; Documentation Standards</p>
+        <h1 class="page-title">From source inputs to construction docs</h1>
+        <p class="page-lead">
+          Structured BIM workflows transforming ReCap point clouds, 2D AutoCAD drawings, and PDF sets into coordinated Revit models and AISC/AWS-compliant Tekla shop drawings.
+        </p>
+      </div>
+    </section>
+
+    <!-- Schematic Pipeline Diagram -->
+    <section class="section-band light" aria-labelledby="pipeline-heading" style="border-bottom:1px solid var(--hair-light);">
+      <div class="container">
+        <h2 id="pipeline-heading" style="margin:0 0 24px; font-family:var(--font-display); font-size:28px; font-weight:500;">Core Production Pipeline</h2>
+        <div style="background:var(--bg-paper); border:1px solid var(--hair-light); padding:28px; overflow-x:auto;">
+          <svg viewBox="0 0 960 150" width="100%" style="min-width:680px; display:block;" role="img" aria-label="BIM workflow pipeline from ReCap point clouds, AutoCAD, and PDF drawings into Revit Architecture and Structure, BIM Coordination, Tekla Structures steel detailing, and final 2D documentation">
+            <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#111110">
+              <rect x="10" y="28" width="160" height="84" fill="#ffffff" stroke="#111110" stroke-width="1.25" />
+              <text x="26" y="56" font-weight="600">01 Inputs</text>
+              <text x="26" y="78" fill="#55554f">Autodesk ReCap</text>
+              <text x="26" y="96" fill="#55554f">AutoCAD &amp; PDF</text>
+
+              <line x1="170" y1="70" x2="206" y2="70" stroke="#111110" stroke-width="1.25" />
+              <polygon points="206,70 198,65 198,75" fill="#111110" />
+
+              <rect x="206" y="28" width="160" height="84" fill="#ffffff" stroke="#111110" stroke-width="1.25" />
+              <text x="222" y="56" font-weight="600">02 Arch BIM</text>
+              <text x="222" y="78" fill="#55554f">Revit Arch</text>
+              <text x="222" y="96" fill="#55554f">Walls · Roofs</text>
+
+              <line x1="366" y1="70" x2="402" y2="70" stroke="#111110" stroke-width="1.25" />
+              <polygon points="402,70 394,65 394,75" fill="#111110" />
+
+              <rect x="402" y="28" width="160" height="84" fill="#111110" stroke="#111110" stroke-width="1.25" />
+              <text x="418" y="56" font-weight="600" fill="#d1b35d">03 Struct BIM</text>
+              <text x="418" y="78" fill="#f4f4f0">Revit Structure</text>
+              <text x="418" y="96" fill="#a6a69e">Arch+Struct+MEP</text>
+
+              <line x1="562" y1="70" x2="598" y2="70" stroke="#111110" stroke-width="1.25" />
+              <polygon points="598,70 590,65 590,75" fill="#111110" />
+
+              <rect x="598" y="28" width="160" height="84" fill="#ffffff" stroke="#111110" stroke-width="1.25" />
+              <text x="614" y="56" font-weight="600">04 Detailing</text>
+              <text x="614" y="78" fill="#55554f">Tekla Structures</text>
+              <text x="614" y="96" fill="#55554f">AISC &amp; AWS</text>
+
+              <line x1="758" y1="70" x2="794" y2="70" stroke="#111110" stroke-width="1.25" />
+              <polygon points="794,70 786,65 786,75" fill="#111110" />
+
+              <rect x="794" y="28" width="156" height="84" fill="#ffffff" stroke="#111110" stroke-width="1.25" />
+              <text x="810" y="56" font-weight="600">05 Drawings</text>
+              <text x="810" y="78" fill="#55554f">Shop &amp; Erection</text>
+              <text x="810" y="96" fill="#55554f">AutoCAD 2D QA</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow Matrix -->
+    <section class="section-band light" aria-labelledby="lod-heading">
+      <div class="container">
+        <h2 id="lod-heading" style="margin:0 0 12px; font-family:var(--font-display); font-size:28px; font-weight:500;">Workflow &amp; Deliverable Matrix</h2>
+        <p style="margin:0 0 28px; color:var(--ink-dark-muted); max-width:65ch;">
+          Summary of production workflows across structural steel detailing, reality capture, and multi-discipline BIM coordination.
+        </p>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Workflow</th>
+                <th scope="col">Source Input</th>
+                <th scope="col">Software</th>
+                <th scope="col">Key Output</th>
+              </tr>
+            </thead>
+            <tbody id="lod-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Software Stack -->
+    <section class="section-band dark" aria-labelledby="stack-heading">
+      <div class="container">
+        <p class="page-kicker">Software Stack</p>
+        <h2 id="stack-heading" style="margin:0 0 36px; font-family:var(--font-display); font-size:clamp(28px, 3vw, 40px); font-weight:400;">BIM &amp; design tools used daily</h2>
+        <div class="software-grid" id="software-grid"></div>
+      </div>
+    </section>
+
+    <!-- Six-Step Process Breakdown -->
+    <section class="section-band light" id="process" aria-labelledby="phases-heading">
+      <div class="container">
+        <h2 id="phases-heading" style="margin:0 0 28px; font-family:var(--font-display); font-size:28px; font-weight:500;">Six-Step Execution Process</h2>
+        <div class="practice-phase-grid" id="practice-phases-list" style="border-bottom:1px solid var(--hair-light);"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="./src/pages/practice.ts"></script>
+</body>
+</html>
